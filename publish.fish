@@ -60,8 +60,8 @@ function publish -a project
     end
     set -l info (bsdtar -xOf $pkg .PKGINFO)
     set -l name (string replace -rf '^pkgname = ' '' $info)
-    set -l version (string replace -rf '^pkgver = ' '' $info)
-    set -l tag $name-$version
+    set -l pkgver (string replace -rf '^pkgver = ' '' $info)
+    set -l tag $name-$pkgver
     set -l file (path basename $pkg)
 
     # The source must be on GitHub already.
